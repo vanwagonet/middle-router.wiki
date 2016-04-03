@@ -11,7 +11,7 @@ API
   * [forward ()](#forward-)
   * [use (path, ...middleware)](#use-path-middleware)
   * [route (url, state)](#route-url-state)
-  * [expressHandler ()](#expressHandler-)
+  * [expressHandler ()](#expresshandler-)
 * [middleware arguments](#middleware-arguments)
   * [context](#context)
   * [next ()](#next-)

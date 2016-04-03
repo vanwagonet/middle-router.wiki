@@ -1,1 +1,1 @@
-Welcome to the middle-router wiki!
+* [API](api)

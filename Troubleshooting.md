@@ -4,7 +4,7 @@ By default all link clicks within the same origin are captured by middle-router,
 
 If you didn't disable link routing in `start`, make sure that no other handlers called `event.preventDefault()`. A click event that was prevented won't trigger a navigation in middle-router, just as it doesn't trigger a normal navigation in the browser.
 
-## I changed the hash, and nothing happened!
+## I changed the hash and nothing happened!
 
 As of 2.0, middle-router doesn't listen to `hashchange` events, even when you are using hash routing. Some browsers will emit a `popstate` event when you programmatically change the hash, but not all major browsers behave this way.
 

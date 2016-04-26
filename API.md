@@ -13,6 +13,7 @@ API
   * [route (url, state)](#route-url-state)
   * [expressHandler ()](#expresshandler-)
 * [middleware arguments](#middleware-arguments)
+  * [router](#router)
   * [context](#context)
   * [next ()](#next-)
   * [resolve (value)](#resolve-value)

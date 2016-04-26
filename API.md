@@ -200,7 +200,11 @@ router.use(async ({ context, next, resolve }) => {
 })
 ```
 
-Each middleware function receives a single object argument containing: `context`, `next`, `resolve`, `location`, `path`, `params`, `state`, and `exiting`. Any properties you might add to this object will *not* be passed on to subsequent middleware.
+Each middleware function receives a single object argument containing: `router`, `context`, `next`, `resolve`, `location`, `path`, `params`, `state`, and `exiting`. Any properties you might add to this object will *not* be passed on to subsequent middleware.
+
+#### router
+
+The router instance this middleware is running under.
 
 #### context
 

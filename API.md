@@ -10,6 +10,7 @@ API
   * [back ()](#back-)
   * [forward ()](#forward-)
   * [use (path, ...middleware)](#use-path-middleware)
+  * [lazy (path, ...middleware)](#lazy-path-middleware)
   * [route (url, state)](#route-url-state)
   * [expressHandler ()](#expresshandler-)
 * [middleware arguments](#middleware-arguments)
@@ -152,6 +153,33 @@ router.use(async ({ path, next }) => {
 
 Add the middleware functions to the list.
 If path is specified, only execute the middleware when the url matches.
+
+#### path
+
+The url path to match.
+
+#### ...middleware
+
+The middleware functions to execute when routing. More on the signature of these function is documented below.
+Router objects can also be passed as middleware.
+
+### lazy (path, ...middleware)
+
+```js
+router
+  .lazy('/esnext', () => 
+    System.import('./esnext/router').then(({default}) => default)
+  )
+  .lazy('/commonjs', () => new Promise((resolve) => require.ensure(
+    [], (require) => resolve(require('./commonjs/router')), 'commonjs'
+  )))
+  .lazy('/amd', () =>
+    new Promise((resolve) => require('./amd/router', resolve))
+  )
+```
+
+Add functions to the middleware list to load the actual functions or routers asynchronously.
+If path is specified, only load and execute the middleware when the url matches.
 
 #### path
 

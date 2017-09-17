@@ -67,7 +67,7 @@ The same promise returned by `route()`, representing the current routing flow. T
 await router.start({ routeLinks: false })
 ```
 
-Start listening for hashchange/popstate events, and optionally link click events. Immediately routes the current url and returns the `routing` promise.
+Start listening for hashchange/popstate events, and optionally link click events. Immediately routes the current url and returns the `routing` promise. This method will throw an error in an environment without a `window` object.
 
 ### stop ()
 
@@ -75,7 +75,7 @@ Start listening for hashchange/popstate events, and optionally link click events
 router.stop()
 ```
 
-Stop listening for hashchange/popstate and link click events. Returns the `routing` promise, if currently routing.
+Stop listening for hashchange/popstate and link click events. Returns the `routing` promise, if currently routing. If not currently listening for events, this method just returns `routing`.
 
 ### navigate (url, state, title)
 
@@ -83,7 +83,7 @@ Stop listening for hashchange/popstate and link click events. Returns the `routi
 await router.navigate('/new/path/to/glory')
 ```
 
-Update the current location and run the new route. This is similar to `window.location.assign()` in terms of history. A promise is returned that resolves when the navigation and subsequent routing is complete.
+Update the current location and run the new route. This is similar to `window.location.assign()` in terms of history. A promise is returned that resolves when the navigation and subsequent routing is complete. This method will throw an error if this router has not had `start()` called.
 
 #### url
 
@@ -103,7 +103,7 @@ Optional title to update `document.title` with.
 router.replace('/where/you/belong')
 ```
 
-Replace the current location. This is similar to `window.location.replace()` in terms of history. No routing is done.
+Replace the current location. This is similar to `window.location.replace()` in terms of history. No routing is done. This method will throw an error if this router has not had `start()` called.
 
 #### url
 
@@ -123,7 +123,7 @@ Optional title to update `document.title` with.
 await router.back()
 ```
 
-Go back one page and run the updated route. This calls `window.history.back()`. A promise is returned that resolves when the navigation and subsequent routing is complete.
+Go back one page and run the updated route. This calls `window.history.back()`. A promise is returned that resolves when the navigation and subsequent routing is complete. This method will throw an error if this router has not had `start()` called.
 
 ### forward ()
 
@@ -131,7 +131,7 @@ Go back one page and run the updated route. This calls `window.history.back()`. 
 await router.forward()
 ```
 
-Go forward one page and run the updated route. This calls `window.history.forward()`. A promise is returned that resolves when the navigation and subsequent routing is complete.
+Go forward one page and run the updated route. This calls `window.history.forward()`. A promise is returned that resolves when the navigation and subsequent routing is complete. This method will throw an error if this router has not had `start()` called.
 
 ### use (path, ...middleware)
 

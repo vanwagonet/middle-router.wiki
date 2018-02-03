@@ -167,8 +167,8 @@ Router objects can also be passed as middleware.
 
 ```js
 router
-  .lazy('/esnext', () => 
-    System.import('./esnext/router').then(({default}) => default)
+  .lazy('/esnext', async () =>
+    (await import('./esnext/router')).default
   )
   .lazy('/commonjs', () => new Promise((resolve) => require.ensure(
     [], (require) => resolve(require('./commonjs/router')), 'commonjs'
